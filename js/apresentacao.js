@@ -1,0 +1,259 @@
+/*
+ * Motor da apresentação: um slide por vez, sem biblioteca nenhuma (funciona direto no GitHub Pages).
+ *
+ * Teclas: → / espaço / PageDown avançam; ← / PageUp voltam; Home e End vão ao começo e ao fim;
+ * N abre as notas do apresentador; V abre a visão geral; T liga a tela cheia; Esc fecha o que estiver aberto.
+ * No celular: deslizar para o lado. O endereço guarda o slide (#capa, #clientes...), então dá para mandar o link de um slide.
+ *
+ * Num slide, os elementos com data-passo aparecem um de cada vez, a cada avanço, antes de ir para o próximo slide.
+ * Os elementos com data-anima entram com animação quando o slide aparece (a ordem vem do --i de cada um).
+ */
+(() => {
+    'use strict';
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    if (!slides.length) return;
+
+    const barra = document.querySelector('.progresso span');
+    const contador = document.querySelector('[data-contador]');
+    const painelNotas = document.querySelector('.painel-notas');
+    const textoNotas = document.querySelector('[data-notas]');
+    const visaoGeral = document.querySelector('.visao-geral');
+    const listaVisao = document.querySelector('[data-lista-visao]');
+    let atual = 0;
+
+    // Cada slide tem id; os que vierem sem id ganham um pelo número
+    slides.forEach((s, i) => {
+        if (!s.id) s.id = 'slide-' + (i + 1);
+        s.setAttribute('aria-roledescription', 'slide');
+        s.setAttribute('aria-label', `${i + 1} de ${slides.length}: ${tituloDe(s)}`);
+        // A ordem da animação: cada data-anima ganha --i se não tiver
+        s.querySelectorAll('[data-anima]').forEach((el, j) => {
+            if (!el.style.getPropertyValue('--i')) el.style.setProperty('--i', j);
+        });
+    });
+
+    function tituloDe(s) {
+        return s.dataset.titulo || s.querySelector('h1, h2')?.textContent.trim() || s.id;
+    }
+
+    function passosDe(s) {
+        return Array.from(s.querySelectorAll('[data-passo]'));
+    }
+
+    function indiceDoEndereco() {
+        const id = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+        if (!id) return 0;
+        const porId = slides.findIndex((s) => s.id === id);
+        if (porId >= 0) return porId;
+        const n = parseInt(id, 10);
+        return Number.isFinite(n) && n >= 1 && n <= slides.length ? n - 1 : 0;
+    }
+
+    // Mostra o slide i. todosOsPassos: ao voltar, o slide aparece completo
+    function ir(i, todosOsPassos = false) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        const anterior = slides[atual];
+        atual = i;
+        slides.forEach((s, j) => {
+            const ativo = j === i;
+            s.classList.toggle('ativo', ativo);
+            s.classList.toggle('antes', j < i);
+            s.classList.toggle('depois', j > i);
+            s.setAttribute('aria-hidden', ativo ? 'false' : 'true');
+            s.inert = !ativo;
+        });
+        const s = slides[i];
+        passosDe(s).forEach((p) => p.classList.toggle('mostrado', todosOsPassos));
+        if (anterior !== s) {
+            s.classList.remove('animado');
+            void s.offsetWidth; // reinicia as animações de entrada
+            s.classList.add('animado');
+            s.scrollTop = 0;
+        }
+        atualizarInterface();
+        const novo = '#' + s.id;
+        if (location.hash !== novo) history.replaceState(null, '', novo);
+    }
+
+    function atualizarInterface() {
+        const s = slides[atual];
+        if (barra) barra.style.width = ((atual + 1) / slides.length) * 100 + '%';
+        if (contador) contador.textContent = `${atual + 1} / ${slides.length}`;
+        document.title = `${tituloDe(s)} · Sistema MB`;
+        if (textoNotas) {
+            const notas = s.querySelector('.notas');
+            textoNotas.innerHTML = notas ? notas.innerHTML : '<p>Sem notas neste slide.</p>';
+        }
+        listaVisao?.querySelectorAll('button').forEach((b, j) => b.toggleAttribute('aria-current', j === atual));
+    }
+
+    function avancar() {
+        const escondido = passosDe(slides[atual]).find((p) => !p.classList.contains('mostrado'));
+        if (escondido) {
+            escondido.classList.add('mostrado');
+            return;
+        }
+        if (atual < slides.length - 1) ir(atual + 1);
+    }
+
+    function voltar() {
+        const mostrados = passosDe(slides[atual]).filter((p) => p.classList.contains('mostrado'));
+        if (mostrados.length) {
+            mostrados[mostrados.length - 1].classList.remove('mostrado');
+            return;
+        }
+        if (atual > 0) ir(atual - 1, true);
+    }
+
+    // ---- Notas, visão geral e tela cheia ----
+
+    function alternarNotas(forcar) {
+        if (!painelNotas) return;
+        const abrir = forcar ?? painelNotas.hidden;
+        painelNotas.hidden = !abrir;
+        document.querySelector('[data-acao="notas"]')?.setAttribute('aria-pressed', String(abrir));
+    }
+
+    function montarVisaoGeral() {
+        if (!listaVisao) return;
+        listaVisao.innerHTML = '';
+        slides.forEach((s, j) => {
+            const li = document.createElement('li');
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.innerHTML = `<span class="vg-num">${j + 1}</span><span class="vg-titulo"></span>`;
+            b.querySelector('.vg-titulo').textContent = tituloDe(s);
+            b.addEventListener('click', () => {
+                alternarVisao(false);
+                ir(j);
+            });
+            li.appendChild(b);
+            listaVisao.appendChild(li);
+        });
+    }
+
+    function alternarVisao(forcar) {
+        if (!visaoGeral) return;
+        const abrir = forcar ?? visaoGeral.hidden;
+        visaoGeral.hidden = !abrir;
+        if (abrir) {
+            atualizarInterface();
+            listaVisao?.querySelector('[aria-current]')?.focus();
+        }
+    }
+
+    function alternarTelaCheia() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+            document.exitFullscreen?.();
+        }
+    }
+
+    // ---- Teclado, botões e toque ----
+
+    document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const alvo = e.target;
+        const digitando = alvo instanceof HTMLElement && (alvo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName));
+        if (digitando) return;
+        const emBotaoOuLink = alvo instanceof HTMLElement && alvo.closest('a, button');
+        const visaoAberta = visaoGeral && !visaoGeral.hidden;
+
+        switch (e.key) {
+            case 'ArrowRight':
+            case 'PageDown':
+                if (visaoAberta) return;
+                e.preventDefault();
+                avancar();
+                break;
+            case ' ':
+                if (visaoAberta || emBotaoOuLink) return;
+                e.preventDefault();
+                e.shiftKey ? voltar() : avancar();
+                break;
+            case 'ArrowLeft':
+            case 'PageUp':
+                if (visaoAberta) return;
+                e.preventDefault();
+                voltar();
+                break;
+            case 'Home':
+                if (visaoAberta) return;
+                e.preventDefault();
+                ir(0);
+                break;
+            case 'End':
+                if (visaoAberta) return;
+                e.preventDefault();
+                ir(slides.length - 1, true);
+                break;
+            case 'n':
+            case 'N':
+                alternarNotas();
+                break;
+            case 'v':
+            case 'V':
+                alternarVisao();
+                break;
+            case 't':
+            case 'T':
+                alternarTelaCheia();
+                break;
+            case 'Escape':
+                if (visaoAberta) alternarVisao(false);
+                else if (painelNotas && !painelNotas.hidden) alternarNotas(false);
+                break;
+        }
+    });
+
+    document.querySelectorAll('[data-acao]').forEach((b) => {
+        b.addEventListener('click', () => {
+            const acao = b.dataset.acao;
+            if (acao === 'avancar') avancar();
+            else if (acao === 'voltar') voltar();
+            else if (acao === 'notas') alternarNotas();
+            else if (acao === 'visao') alternarVisao();
+            else if (acao === 'fechar-visao') alternarVisao(false);
+            else if (acao === 'tela-cheia') alternarTelaCheia();
+        });
+    });
+
+    // Links internos (#id de um slide) andam pela apresentação em vez de pular
+    document.addEventListener('click', (e) => {
+        const a = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+        if (!a) return;
+        const j = slides.findIndex((s) => '#' + s.id === a.getAttribute('href'));
+        if (j >= 0) {
+            e.preventDefault();
+            ir(j);
+        }
+    });
+
+    let toqueX = null;
+    let toqueY = null;
+    document.addEventListener('touchstart', (e) => {
+        toqueX = e.touches[0].clientX;
+        toqueY = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+        if (toqueX === null) return;
+        const dx = e.changedTouches[0].clientX - toqueX;
+        const dy = e.changedTouches[0].clientY - toqueY;
+        toqueX = toqueY = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            dx < 0 ? avancar() : voltar();
+        }
+    }, { passive: true });
+
+    window.addEventListener('hashchange', () => {
+        const i = indiceDoEndereco();
+        if (i !== atual) ir(i);
+    });
+
+    // ---- Começo ----
+    montarVisaoGeral();
+    document.documentElement.classList.add('js');
+    ir(indiceDoEndereco());
+})();
