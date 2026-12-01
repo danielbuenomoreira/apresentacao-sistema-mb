@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema MB · apresentação</title>
+    <meta name="description" content="Como o sistema do escritório ajuda o trabalho dos advogados e da administração, no dia a dia.">
+    <link rel="icon" href="img/mb.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+
+<body>
+    <div class="progresso" aria-hidden="true"><span></span></div>
+
+    <main class="deck" aria-label="Apresentação do sistema">
+
+        <!-- ===================== ABERTURA ===================== -->
+
+        <section class="slide escuro capa" id="capa" data-titulo="Capa">
+            <div class="conteudo">
+                <img class="marca" src="img/mb-marca-branca.png" alt="MB Advocacia" data-anima>
+                <p class="chapeu" data-anima>Apresentação interna</p>
+                <h1 data-anima>O escritório inteiro, num lugar só</h1>
+                <p class="lead" data-anima>Como o nosso sistema ajuda o trabalho dos advogados e da administração, no dia a dia, e o que vem por aí.</p>
+                <div class="rodape-capa" data-anima>
+                    <span><i class="fa-solid fa-user" aria-hidden="true"></i>Daniel Bueno Moreira · Desenvolvimento e Soluções Tecnológicas</span>
+                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i><span data-campo="data">dezembro de 2026</span></span>
+                    <span class="aviso-dados"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span class="so-exemplo">telas com dados de exemplo</span><span class="so-real">telas com dados reais do sistema, de <span data-campo="foto"></span></span></span>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Agradecer o tempo de todos. Dizer que a ideia é mostrar o sistema pelo lado de quem usa: o que ele já faz por cada um, como usar no dia a dia e o que está chegando.</p>
+                <p>Teclas: setas passam os slides, <b>N</b> abre estas notas, <b>V</b> mostra todos os slides, <b>T</b> põe em tela cheia.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="por-que" data-titulo="Por que este sistema existe">
+            <div class="conteudo duas-colunas">
+                <div>
+                    <p class="chapeu" data-anima>Antes de tudo</p>
+                    <h2 data-anima>Feito com vocês, para tirar o trabalho repetitivo do caminho</h2>
+                    <p class="lead" data-anima>O sistema não substitui ninguém. Ele procura, organiza e avisa, para sobrar tempo para o que só vocês sabem fazer: pensar o caso, cuidar do cliente, decidir.</p>
+                </div>
+                <ul class="lista-check" data-anima="direita">
+                    <li><b>Muitas telas nasceram de pedidos</b> de colegas do escritório, a maioria aberta no Helpdesk.</li>
+                    <li><b>Um lugar só</b> para processos, clientes, documentos e pedidos internos.</li>
+                    <li><b>Avisos que chegam sozinhos</b>: ninguém precisa conferir processo por processo.</li>
+                    <li><b>Cada um vê o que precisa</b>, com as permissões da sua função.</li>
+                    <li><b>Construído em passos pequenos</b>, conferidos um a um, para não atrapalhar o trabalho de ninguém.</li>
+                </ul>
+            </div>
+            <aside class="notas">
+                <p>Tom: respeito ao trabalho de cada um. O sistema é ferramenta, quem decide são as pessoas. Lembrar que muitas melhorias vieram de pedidos de colegas aqui na sala.</p>
+            </aside>
+        </section>
+
+        <section class="slide escuro" id="numeros" data-titulo="O sistema hoje, em números">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>O sistema hoje</p>
+                <h2 data-anima>O que ele já guarda e acompanha por nós</h2>
+                <div class="numeros">
+                    <div data-anima><div class="n" data-campo="numeros.processos">mais de 800</div><div class="r">processos acompanhados no Jurídico</div></div>
+                    <div data-anima><div class="n" data-campo="numeros.andamentos30d">mais de 4 mil</div><div class="r">andamentos trazidos pelo robô nos últimos 30 dias</div></div>
+                    <div data-anima><div class="n" data-campo="numeros.pecas">mais de 60 mil</div><div class="r">documentos dos autos listados, <span data-campo="numeros.pecasDrive">mais de 20 mil</span> já no Drive</div></div>
+                    <div data-anima><div class="n" data-campo="numeros.pessoas">cerca de 2 mil</div><div class="r">pessoas em Clientes, em <span data-campo="numeros.nos">mais de 1.300</span> nºs de cliente</div></div>
+                    <div data-anima><div class="n" data-campo="numeros.documentosMonitorados">mais de mil</div><div class="r">CPFs e CNPJs de clientes vigiados no jus.br</div></div>
+                    <div data-anima><div class="n" data-campo="numeros.achados30d">centenas de</div><div class="r">processos novos de clientes achados pelo CPF/CNPJ em 30 dias</div></div>
+                    <div data-anima><div class="n" data-campo="numeros.pastas">centenas de</div><div class="r">pastas de cliente confirmadas no Google Drive</div></div>
+                    <div data-anima><div class="n" data-campo="numeros.chamados">dezenas de</div><div class="r">chamados no Helpdesk, a maior parte já resolvida</div></div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Números de hoje, só para dar a dimensão. O ponto não é o tamanho: é que tudo isso está ligado. O processo sabe quem é o cliente, o cliente sabe onde está a pasta, e o robô sabe o que olhar.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="antes-agora" data-titulo="Antes e agora">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>Na prática</p>
+                <h2 data-anima>O que mudou no trabalho de todo dia</h2>
+                <div class="antes-agora">
+                    <div class="linha cabecalhos" data-anima><span></span><span class="cabecalho">Antes</span><span class="cabecalho">Agora</span></div>
+                    <div class="linha" data-passo><div class="tarefa">Saber o que andou nos processos</div><div class="antes">Abrir processo por processo no portal do tribunal.</div><div class="agora">O robô lê o jus.br por nós; às 19h chega o e-mail com as novidades da sua carteira.</div></div>
+                    <div class="linha" data-passo><div class="tarefa">Dados do cliente para a nota fiscal</div><div class="antes">Procurar em planilha ou no sistema antigo, com links desatualizados.</div><div class="agora">Tela Clientes: busca pelo nº, nome ou documento, com as pessoas do nº juntas.</div></div>
+                    <div class="linha" data-passo><div class="tarefa">Achar a pasta do Drive</div><div class="antes">Uma tela à parte, pesada, e links que nem sempre batiam.</div><div class="agora">A pasta fica na ficha do cliente; o sistema sugere e confirmar é um clique.</div></div>
+                    <div class="linha" data-passo><div class="tarefa">Bloqueio pelo Sisbajud</div><div class="antes">Misturado com as outras anotações do processo.</div><div class="agora">Etiqueta própria, alerta vermelho em todas as listas e fila de análise pendente.</div></div>
+                    <div class="linha" data-passo><div class="tarefa">Perguntar algo ao sistema</div><div class="antes">Só pela tela: abrir a lista, filtrar, abrir os Detalhes.</div><div class="agora">Também perguntando ao Claude, em português, como a um colega.</div></div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Cada avanço revela uma linha. Escolher um ou dois exemplos e contar a história real de como era (sem expor ninguém).</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="mapa" data-titulo="O mapa do sistema">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>Onde fica cada coisa</p>
+                <h2 data-anima>O menu de cima, em uma frase cada</h2>
+                <div class="tela" data-anima="escala" style="margin-bottom:22px">
+                    <div class="tela-barra">
+                        <img src="img/mb-marca-branca.png" alt="">
+                        <div class="menu"><span class="on">Início</span><span>Monitoramento</span><span>Clientes</span><span>Tecnologia</span><span>Equipe</span><span>Administração</span></div>
+                    </div>
+                </div>
+                <div class="grade grade-3">
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-house" aria-hidden="true"></i></div><h3>Início</h3><p>O painel do dia: o que está pendente e quando o robô leu o jus.br.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div><h3>Monitoramento</h3><p>As listas de processos do Jurídico e do Comercial, a aba CPF/CNPJ e, em breve, a Lista mãe.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-address-card" aria-hidden="true"></i></div><h3>Clientes</h3><p>O cadastro de cada cliente: dados da nota fiscal, mensalista e pasta do Drive.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-headset" aria-hidden="true"></i></div><h3>Tecnologia</h3><p>Helpdesk para os pedidos internos, e os programas e manuais.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-users" aria-hidden="true"></i></div><h3>Equipe</h3><p>Quem é quem no escritório, com foto e setor.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div><h3>Administração</h3><p>Usuários e permissões, aniversários e a configuração das listas.</p></div>
+                </div>
+                <a class="abrir" href="https://app.mbtributario.com.br/" target="_blank" rel="noopener" data-anima>Abrir o sistema <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+            <aside class="notas">
+                <p>Abrir o sistema ao vivo e mostrar o menu. Lembrar: cada pessoa vê só o que a função dela pede, então o menu de um advogado pode ser diferente do da administração.</p>
+            </aside>
+        </section>
+
+        <!-- ===================== PARTE 1: ADVOGADOS ===================== -->
+
+        <section class="slide escuro parte" id="parte-advogados" data-titulo="Parte 1 · Para os advogados">
+            <div class="conteudo">
+                <div class="numero-parte" data-anima>01</div>
+                <p class="chapeu" data-anima>Para os advogados</p>
+                <h2 data-anima>Os processos vêm até você</h2>
+                <p class="lead" data-anima>Listas por carteira, andamentos e documentos a um clique, e-mail no fim do dia e alerta onde é urgente.</p>
+            </div>
+            <aside class="notas"><p>Primeira parte: o dia a dia do Jurídico.</p></aside>
+        </section>
+
+        <section class="slide" id="inicio" data-titulo="Início: o painel do dia">
+            <div class="conteudo duas-colunas">
+                <div>
+                    <p class="chapeu" data-anima>Início</p>
+                    <h2 data-anima>Num olhar, o que espera por você hoje</h2>
+                    <ul class="lista-check" data-anima>
+                        <li>Hora em que o robô leu o jus.br pela última vez.</li>
+                        <li>Procedimentos pendentes e o que está em lista de atenção.</li>
+                        <li>Processos achados pelo CPF/CNPJ que ainda vão ser avisados.</li>
+                        <li>Chamados novos e em andamento no Helpdesk.</li>
+                    </ul>
+                    <a class="abrir" href="https://app.mbtributario.com.br/" target="_blank" rel="noopener" data-anima>Abrir o Início <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+                <div class="tela" data-anima="direita">
+                    <div class="tela-barra"><img src="img/mb-marca-branca.png" alt=""><div class="menu"><span class="on">Início</span><span>Monitoramento</span><span>Clientes</span></div></div>
+                    <div class="tela-corpo">
+                        <div class="tela-titulo"><span data-campo="inicio.saudacao">Bom dia</span>, <span data-campo="inicio.pessoa">Ana</span></div>
+                        <div class="inicio-cards">
+                            <div class="inicio-card"><small>Robô</small><b data-campo="inicio.robo">hoje, 08:42</b><span data-campo="inicio.lidos">412 leituras hoje</span></div>
+                            <div class="inicio-card"><small>Procedimentos pendentes</small><b data-campo="inicio.pendentes">23</b><span>no Jurídico</span></div>
+                            <div class="inicio-card alerta"><small>Pendentes em lista de atenção</small><b data-campo="inicio.atencao">2</b><span>Citação</span></div>
+                            <div class="inicio-card"><small>CPF/CNPJ a avisar</small><b data-campo="inicio.cpf">4</b><span>processos achados</span></div>
+                            <div class="inicio-card"><small>Helpdesk</small><b data-campo="inicio.chamadosNovos">1</b><span>novos · <span data-campo="inicio.chamadosAndamento">2</span> em andamento</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Na tela, o Início de quem vê todos os processos: os números são o total do Jurídico. O advogado vê só os números da própria carteira. A saudação muda com a hora (bom dia, boa tarde, boa noite).</p>
+                <p>Ao vivo, mostrar o Início logado.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="listas" data-titulo="As listas de processos">
+            <div class="conteudo">
+                <div class="duas-colunas tela-larga" style="align-items:start">
+                    <div>
+                        <p class="chapeu" data-anima>Monitoramento › Jurídico</p>
+                        <h2 data-anima>A sua fila de trabalho</h2>
+                        <p class="lead" data-anima>Cada lista tem um objetivo: a principal, a de Citação (atenção), a Quinzenal e a de Relatórios mensais.</p>
+                        <ul class="lista-check" data-anima>
+                            <li>Filtre <b>"Só pendentes"</b> e trabalhe de cima para baixo.</li>
+                            <li>Fez a providência? <b>Feito</b>. Chegou novidade? Volta <b>sozinho para pendente</b>: nada fica esquecido.</li>
+                            <li><b>"Movimentação contém"</b> acha, por exemplo, todos os "Proferido despacho" e exporta para Excel.</li>
+                        </ul>
+                        <a class="abrir" href="https://app.mbtributario.com.br/processos" target="_blank" rel="noopener" data-anima>Abrir as listas <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="tela" data-anima="direita">
+                        <div class="tela-barra"><img src="img/mb-marca-branca.png" alt=""><div class="menu"><span>Início</span><span class="on">Monitoramento</span><span>Clientes</span></div></div>
+                        <div class="tela-corpo">
+                            <div class="tela-abas"><span class="on">Jurídico</span><span>Comercial</span></div>
+                            <div class="tela-abas" data-render="listas"></div>
+                            <div class="chips-topo"><span class="chip ok"><i class="fa-solid fa-robot" aria-hidden="true"></i> Robô: <span data-campo="inicio.robo">hoje</span></span><span class="chip">E-mail: às 19h</span></div>
+                            <table class="tela-tabela">
+                                <thead><tr><th>Processo</th><th>Cliente</th><th>Responsável</th><th>Última movimentação</th><th>Procedimento</th></tr></thead>
+                                <tbody data-render="processos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Novidade aparece como "Pendente" (amarelo, na coluna do procedimento) e, nos Detalhes, com o selo "ainda não avisado". Linha vermelha: pendente na lista de Citação ou Sisbajud com análise pendente; linha cinza: processo inativo.</p>
+                <p>"Também em" mostra que o mesmo processo está em outra lista: é normal, cada lista tem seu objetivo. Os dados do processo (nº do cliente, partes, órgão, Sisbajud, inativo) valem para todas as listas; Feito/Pendente, anotação e responsável são de cada lista: marcar Feito aqui não marca na Citação.</p>
+                <p>Não ensinar os botões Novo, Importar e Excluir das listas: eles vão sair com a Lista mãe (parte 3).</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="detalhes" data-titulo="Os Detalhes do processo">
+            <div class="conteudo duas-colunas">
+                <div class="tela" data-anima="esquerda">
+                    <div class="tela-barra"><img src="img/mb-marca-branca.png" alt=""><div class="menu"><span class="on">Detalhes do processo</span></div></div>
+                    <div class="tela-corpo">
+                        <div class="tela-titulo"><span class="mono" data-campo="detalhe.numero"></span></div>
+                        <div class="pequeno" style="margin-bottom:8px"><span data-campo="detalhe.cliente"></span> · nº <span data-campo="detalhe.no"></span> · <span data-campo="detalhe.orgao"></span> · <span data-campo="detalhe.classe"></span></div>
+                        <div class="detalhe-grade">
+                            <div>
+                                <b class="subtitulo">Andamentos</b>
+                                <ul class="lista-tela" data-render="detalhe-andamentos"></ul>
+                            </div>
+                            <div>
+                                <b class="subtitulo">Documentos</b>
+                                <ul class="lista-tela" data-render="detalhe-pecas"></ul>
+                            </div>
+                        </div>
+                        <div class="botoes-tela"><span class="tela-botao"><i class="fa-brands fa-google-drive" aria-hidden="true"></i> Abrir a pasta no Google Drive</span><span class="tela-botao claro">Marcar Sisbajud</span><span class="tela-botao claro">Editar</span></div>
+                        <div class="anotacao-tela"><b>Anotações de tarefas</b><div data-render="detalhe-anotacao"></div></div>
+                    </div>
+                </div>
+                <div>
+                    <p class="chapeu" data-anima>Detalhes</p>
+                    <h2 data-anima>Tudo do processo, sem sair da tela</h2>
+                    <ul class="lista-check" data-anima>
+                        <li><b>Andamentos</b>, com o selo "ainda não avisado" no que ainda vai no e-mail.</li>
+                        <li><b>Documentos dos autos</b>, que abrem direto, sem entrar no tribunal.</li>
+                        <li><b>A pasta do Google Drive</b> com os autos completos, em PDF e em texto (quando a pasta do cliente está confirmada).</li>
+                        <li><b>Anotações de tarefas</b>, para quem vier depois saber o que falta.</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Abrir os Detalhes de um processo real ao vivo. Mostrar a peça abrindo direto e o botão do Drive.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="robo" data-titulo="O robô trabalha por nós">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>O que acontece sozinho</p>
+                <h2 data-anima>Enquanto vocês trabalham, o robô confere</h2>
+                <div class="fluxo">
+                    <div class="etapa" data-passo><i class="fa-solid fa-robot" aria-hidden="true"></i><h3>Lê o jus.br</h3><p>De 1 a 3 vezes por dia útil, cada processo acompanhado.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><h3>Traz o que mudou</h3><p>Andamentos novos e os documentos, um arquivo só por documento.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><h3>Volta para pendente</h3><p>Chegou novidade, o procedimento reabre sozinho.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-envelope" aria-hidden="true"></i><h3>Avisa às 19h</h3><p>Cada responsável recebe as novidades da sua carteira.</p></div>
+                    <div class="etapa" data-passo><i class="fa-brands fa-google-drive" aria-hidden="true"></i><h3>Guarda no Drive</h3><p>À noite, os autos vão para a pasta do cliente, quando ela está confirmada, com índice e histórico completo.</p></div>
+                </div>
+                <p class="pequeno" style="margin-top:22px" data-anima>Vão para o Drive os processos ativos, com nº de cliente e pasta confirmada. Processo marcado como inativo continua sendo lido; ele só deixa de ir para o Drive. A Quinzenal é lida nos dias 1 e 16.</p>
+            </div>
+            <aside class="notas">
+                <p>Explicar que o robô roda no computador do escritório, com o login do dia no jus.br. Se um processo não abrir no jus.br, a lista mostra um aviso com cadeado, que some sozinho.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="email" data-titulo="O e-mail das 19h">
+            <div class="conteudo duas-colunas">
+                <div>
+                    <p class="chapeu" data-anima>No fim do dia</p>
+                    <h2 data-anima>As novidades da sua carteira chegam por e-mail</h2>
+                    <ul class="lista-check" data-anima>
+                        <li>Só os <b>seus</b> processos, agrupados, com link direto para a lista.</li>
+                        <li>Na lista de <b>Citação</b>, o assunto vem com "🚨 ATENÇÃO".</li>
+                        <li>Cada lista tem o seu ritmo: diário, semanal ou quinzenal.</li>
+                        <li>Se o robô não leu naquele dia, o e-mail avisa.</li>
+                    </ul>
+                </div>
+                <div class="email" data-anima="direita">
+                    <div class="email-topo">De: <b>Sistema MB</b> · Para: <b data-campo="email.para">Ana Exemplo</b><br>Assunto: <b data-campo="email.assunto"></b></div>
+                    <div class="email-corpo">
+                        <p>Olá! Estes processos tiveram andamento novo:</p>
+                        <div data-render="email-itens"></div>
+                        <p style="margin-top:12px"><span class="tela-botao">Abrir a lista</span></p>
+                    </div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Exemplo montado com andamentos reais de um dia de trabalho. Quem administra as listas escolhe quem recebe o relatório geral e o ritmo de cada lista, sem programador.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="sisbajud" data-titulo="Sisbajud">
+            <div class="conteudo duas-colunas">
+                <div>
+                    <p class="chapeu" data-anima>Bloqueio de valores</p>
+                    <h2 data-anima>Sisbajud não se perde no meio das tarefas</h2>
+                    <ul class="lista-check" data-anima>
+                        <li><b>Marcar Sisbajud</b> nos Detalhes: o processo fica em alerta vermelho em todas as listas do Jurídico.</li>
+                        <li>A aba mostra quantos estão com <b>análise pendente</b>.</li>
+                        <li>Analisou? <b>Análise feita</b>, separada da anotação.</li>
+                    </ul>
+                    <a class="abrir" href="https://app.mbtributario.com.br/monitoramentos/dataclouds?sisbajud=pendentes" target="_blank" rel="noopener" data-anima>Ver os Sisbajud pendentes <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+                <div class="tela" data-anima="direita">
+                    <div class="tela-barra"><img src="img/mb-marca-branca.png" alt=""><div class="menu"><span class="on">Monitoramento</span></div></div>
+                    <div class="tela-corpo">
+                        <div class="tela-titulo"><i class="fa-solid fa-triangle-exclamation" style="color:var(--alert)" aria-hidden="true"></i> Sisbajud: <span data-campo="sisbajud.pendentes">3</span> com análise pendente</div>
+                        <table class="tela-tabela">
+                            <thead><tr><th>Processo</th><th>Cliente</th><th>Situação</th></tr></thead>
+                            <tbody data-render="sisbajud-itens"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Foi um pedido urgente da coordenação e entrou em poucos dias. O Claude também acha os pendentes.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="cpf-cnpj" data-titulo="Processos novos pelo CPF/CNPJ">
+            <div class="conteudo">
+                <div class="duas-colunas tela-larga" style="align-items:start">
+                    <div>
+                        <p class="chapeu" data-anima>Monitoramento › CPF/CNPJ</p>
+                        <h2 data-anima>Quando surge processo novo de um cliente, a gente fica sabendo</h2>
+                        <p class="lead" data-anima>O robô procura no jus.br pelo CPF/CNPJ de cada cliente e traz o que é novo, com tribunal, classe, órgão e valor.</p>
+                        <ul class="lista-check" data-anima>
+                            <li><b>Vincular</b> a uma lista: passa a ser acompanhado.</li>
+                            <li><b>Descartar</b> o que não interessa: não volta mais.</li>
+                            <li>Ou só <b>Visto</b>, com uma anotação.</li>
+                        </ul>
+                        <p class="pequeno" data-anima>Todo o Jurídico consulta; marcar Visto, vincular, descartar e anotar é de quem tem a permissão de gerenciar processos.</p>
+                        <a class="abrir" href="https://app.mbtributario.com.br/monitoramentos/cpf_cnpj" target="_blank" rel="noopener" data-anima>Abrir a aba CPF/CNPJ <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="tela" data-anima="direita">
+                        <div class="tela-barra"><img src="img/mb-marca-branca.png" alt=""><div class="menu"><span class="on">Monitoramento</span></div></div>
+                        <div class="tela-corpo">
+                            <div class="tela-titulo">CPF/CNPJ · só não vistos</div>
+                            <table class="tela-tabela">
+                                <thead><tr><th>Cliente</th><th>Processo encontrado</th><th></th></tr></thead>
+                                <tbody data-render="cpf-itens"></tbody>
+                            </table>
+                            <p class="pequeno" style="margin:8px 0 0">O resumo do dia chega por e-mail às 19h05.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Hoje são <span data-campo="numeros.documentosMonitorados"></span> CPFs/CNPJs vigiados. Na ficha do cliente, quem gerencia processos tem o botão "Monitorar", que põe o documento dele nesta lista.</p>
+                <p>Quem não gerencia processos vê a aba e lê as anotações, mas sem os botões.</p>
+            </aside>
+        </section>
+
+        <!-- ===================== PARTE 2: ADMINISTRAÇÃO ===================== -->
+
+        <section class="slide escuro parte" id="parte-administracao" data-titulo="Parte 2 · Para a administração">
+            <div class="conteudo">
+                <div class="numero-parte" data-anima>02</div>
+                <p class="chapeu" data-anima>Para a administração e o financeiro</p>
+                <h2 data-anima>Os dados do cliente num lugar só</h2>
+                <p class="lead" data-anima>Cadastro para a nota fiscal, mensalista, pasta do Drive, equipe e acessos, sem planilha à parte.</p>
+            </div>
+            <aside class="notas"><p>Segunda parte: administrativo e financeiro.</p></aside>
+        </section>
+
+        <section class="slide" id="clientes" data-titulo="Clientes">
+            <div class="conteudo duas-colunas">
+                <div class="tela" data-anima="esquerda">
+                    <div class="tela-barra"><img src="img/mb-marca-branca.png" alt=""><div class="menu"><span>Monitoramento</span><span class="on">Clientes</span></div></div>
+                    <div class="tela-corpo">
+                        <div class="tela-titulo">Cliente nº <span data-campo="ficha.no"></span> <span class="chip ouro">Mensalista</span></div>
+                        <div class="ficha" data-render="ficha-pessoas"></div>
+                        <div class="ficha-rodape">
+                            <div><b class="subtitulo"><i class="fa-brands fa-google-drive" aria-hidden="true"></i> Pasta do Drive</b><div><span data-campo="ficha.pasta"></span> <span class="chip ok" data-campo="ficha.pastaConfirmada">confirmada</span></div></div>
+                            <div><b class="subtitulo">Processos no Jurídico</b><ul class="lista-tela" data-render="ficha-processos"></ul></div>
+                            <div class="pequeno"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-campo="ficha.monitorados"></span> CPF/CNPJ monitorados no jus.br</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="chapeu" data-anima>Clientes</p>
+                    <h2 data-anima>Muda aqui, vale no sistema inteiro</h2>
+                    <ul class="lista-check" data-anima>
+                        <li>Busca pelo <b>nº, nome, documento, e-mail ou telefone</b>; as pessoas do mesmo nº aparecem juntas.</li>
+                        <li>Os <b>dados da nota fiscal</b> na ordem em que a nota pede.</li>
+                        <li>O <b>mensalista</b> vale para o nº inteiro; as listas só mostram.</li>
+                        <li>"<b>A completar</b>" e "<b>Documento inválido</b>" mostram o que falta arrumar.</li>
+                    </ul>
+                    <a class="abrir" href="https://app.mbtributario.com.br/clientes" target="_blank" rel="noopener" data-anima>Abrir Clientes <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>É o mesmo cliente do processo dos slides anteriores: o processo, a ficha, a pasta e o monitoramento do CPF/CNPJ estão ligados.</p>
+                <p>Todo mundo consulta; criar e editar é de quem tem a permissão de editar Clientes.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="drive" data-titulo="A pasta do Drive de cada cliente">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>Google Drive</p>
+                <h2 data-anima>Os autos chegam sozinhos na pasta do cliente</h2>
+                <div class="fluxo">
+                    <div class="etapa" data-passo><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><h3>O sistema sugere</h3><p>Toda segunda, compara as pastas do Drive com os nºs de cliente.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-circle-check" aria-hidden="true"></i><h3>Alguém confirma</h3><p>Na ficha, um clique (ou em lote). Dá também para colar o link ou pedir a criação.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-folder-tree" aria-hidden="true"></i><h3>Cada processo ganha a sua pasta</h3><p>Dentro da pasta do cliente, na rodada da noite.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><h3>Os documentos vão chegando</h3><p>Em PDF e em texto, com índice e o histórico completo de andamentos.</p></div>
+                </div>
+                <p class="pequeno" style="margin-top:22px" data-anima>Vão para o Drive os processos ativos, com nº de cliente e pasta confirmada. O sistema guarda os 20 últimos andamentos; o Drive guarda todos.</p>
+            </div>
+            <aside class="notas">
+                <p>Confirmar pastas é tarefa da administração e faz muita diferença: sem pasta confirmada, os autos não vão para o Drive.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="equipe" data-titulo="Equipe, aniversários e acessos">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>Equipe e Administração</p>
+                <h2 data-anima>Gente e acessos, sem depender de programador</h2>
+                <div class="grade grade-3">
+                    <div class="card" data-anima>
+                        <div class="icone"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+                        <h3>Equipe</h3>
+                        <p>Quem é quem, com foto e setor. Ajuda quem chegou agora e a escolher a quem pedir algo.</p>
+                        <a class="abrir" href="https://app.mbtributario.com.br/equipe" target="_blank" rel="noopener">Abrir Equipe <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="card" data-anima>
+                        <div class="icone"><i class="fa-solid fa-cake-candles" aria-hidden="true"></i></div>
+                        <h3>Aniversários</h3>
+                        <p>Uma semana antes de cada mês chega o e-mail com os aniversariantes e o tempo de casa. Em dezembro:</p>
+                        <ul class="lista-tela" data-render="aniversarios"></ul>
+                        <a class="abrir" href="https://app.mbtributario.com.br/administracao/aniversarios" target="_blank" rel="noopener">Abrir Aniversários <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="card" data-anima>
+                        <div class="icone"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+                        <h3>Usuários e permissões</h3>
+                        <p>Entrou alguém, cria-se o login; esqueceu a senha, gera-se uma provisória. Cada pessoa vê só o que a função pede.</p>
+                        <a class="abrir" href="https://app.mbtributario.com.br/perfil" target="_blank" rel="noopener">Abrir Meu perfil <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Pedir a todos que confiram o e-mail e a foto em Meu perfil: é por esse e-mail que chegam os avisos e a recuperação de senha.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="helpdesk" data-titulo="Helpdesk">
+            <div class="conteudo duas-colunas">
+                <div>
+                    <p class="chapeu" data-anima>Tecnologia › Helpdesk</p>
+                    <h2 data-anima>Pediu, ficou registrado</h2>
+                    <ul class="lista-check" data-anima>
+                        <li><b>Novo chamado</b>: título, prioridade, descrição e um print.</li>
+                        <li>Quem atende recebe e-mail na hora; cada resposta avisa os envolvidos.</li>
+                        <li>O quadro mostra em que pé está: Novo, Em andamento, Concluído.</li>
+                        <li>A resposta que resolveu fica marcada como <b>Solução</b>.</li>
+                    </ul>
+                    <a class="abrir" href="https://app.mbtributario.com.br/helpdesk" target="_blank" rel="noopener" data-anima>Abrir o Helpdesk <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+                <div class="tela" data-anima="direita">
+                    <div class="tela-barra"><img src="img/mb-marca-branca.png" alt=""><div class="menu"><span class="on">Tecnologia</span></div></div>
+                    <div class="tela-corpo">
+                        <div class="tela-abas"><span class="on">Helpdesk</span><span>Programas e manuais</span></div>
+                        <div class="kanban">
+                            <div class="coluna"><b>Novo</b><div data-render="helpdesk" data-coluna="novo"></div></div>
+                            <div class="coluna"><b>Em andamento</b><div data-render="helpdesk" data-coluna="andamento"></div></div>
+                            <div class="coluna"><b>Concluído</b><div data-render="helpdesk" data-coluna="concluido"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Todo pedido de melhoria ou problema começa aqui. Um bom chamado tem o que aconteceu, onde e um print. Dá para abrir também pelo Claude.</p>
+            </aside>
+        </section>
+
+        <!-- ===================== PARTE 3: LISTA MÃE ===================== -->
+
+        <section class="slide escuro parte" id="parte-lista-mae" data-titulo="Parte 3 · A Lista mãe">
+            <div class="conteudo">
+                <div class="numero-parte" data-anima>03</div>
+                <p class="chapeu" data-anima>Chegando</p>
+                <h2 data-anima>A Lista mãe: todos os processos do escritório num lugar só</h2>
+                <p class="lead" data-anima>Um lugar para guardar tudo, e listas para acompanhar o que importa a cada um.</p>
+            </div>
+            <aside class="notas"><p>Terceira parte: o que está sendo construído agora. Falar no futuro próximo, sem prometer datas.</p></aside>
+        </section>
+
+        <section class="slide" id="lista-mae" data-titulo="O que é a Lista mãe">
+            <div class="conteudo duas-colunas">
+                <div>
+                    <p class="chapeu" data-anima>Lista mãe</p>
+                    <h2 data-anima>O arquivo organizado do escritório</h2>
+                    <ul class="lista-check" data-anima>
+                        <li>Reúne <b>todos</b> os processos: hoje <span data-campo="numeros.processos">mais de 800</span> no sistema, e mais <span data-campo="numeros.maePlanilha">cerca de 1.400</span> que vêm da planilha da carteirização.</li>
+                        <li><b>Não manda e-mail</b> e não tem responsável: não é lista de cobrança.</li>
+                        <li>Ligada a <b>Clientes</b>, à aba <b>CPF/CNPJ</b> e ao <b>Drive</b>.</li>
+                        <li>Mostra em quais listas cada processo está sendo acompanhado.</li>
+                        <li>Tem um <b>robô só dela</b>, para não pesar no robô principal.</li>
+                    </ul>
+                </div>
+                <div class="mae-diagrama" data-anima="direita">
+                    <div class="mae-ligacoes"><span><i class="fa-solid fa-address-card" aria-hidden="true"></i> Clientes</span><span><i class="fa-solid fa-id-card" aria-hidden="true"></i> CPF/CNPJ</span><span><i class="fa-brands fa-google-drive" aria-hidden="true"></i> Drive</span></div>
+                    <div class="mae-caixa"><i class="fa-solid fa-box-archive" aria-hidden="true"></i><b>Lista mãe</b><span>todos os processos do escritório</span></div>
+                    <div class="mae-setas" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <div class="mae-filhas"><span>Dataclouds</span><span class="alerta">Citação</span><span>Quinzenal</span><span>Relatórios mensais</span></div>
+                    <p class="pequeno" style="text-align:center;margin:10px 0 0">Nas listas principais: advogado responsável, e-mail com as novidades e Feito/Pendente.</p>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>A frase-chave: a Lista mãe guarda; as listas principais acompanham. Para alguém receber aviso, o processo precisa estar numa lista principal, com um advogado responsável.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="novo-caminho" data-titulo="O novo caminho do processo">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>Como vai funcionar</p>
+                <h2 data-anima>O processo nasce na Lista mãe</h2>
+                <div class="fluxo">
+                    <div class="etapa" data-passo><i class="fa-solid fa-circle-plus" aria-hidden="true"></i><h3>Cadastra uma vez</h3><p>Na Lista mãe, com o nº do cliente que vem de Clientes. Se o número já existe, nada se duplica.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-user-tie" aria-hidden="true"></i><h3>Põe para acompanhar</h3><p>"Monitorar em lista principal": escolhe a lista e o advogado responsável.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-bell" aria-hidden="true"></i><h3>Dia a dia igual</h3><p>Na lista principal: e-mail, Feito/Pendente, anotações e Sisbajud, como hoje.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-shield-heart" aria-hidden="true"></i><h3>Sair não apaga</h3><p>Deixar de acompanhar numa lista não tira o processo do escritório: ele continua na mãe, com o histórico.</p></div>
+                </div>
+                <p class="pequeno" style="margin-top:22px" data-anima><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Com isso, os botões de adicionar e de excluir saem das listas menores: tudo entra pela Lista mãe.</p>
+            </div>
+            <aside class="notas">
+                <p>Para os advogados, o dia a dia nas listas não muda. Muda o começo (entra pela mãe) e o fim (sair de uma lista não apaga do escritório).</p>
+                <p>Ainda não está fechado quem cadastra e põe para monitorar (administração, advogado ou os dois). Não afirmar.</p>
+            </aside>
+        </section>
+
+        <!-- ===================== PARTE 4: CLAUDE ===================== -->
+
+        <section class="slide escuro parte" id="parte-claude" data-titulo="Parte 4 · O sistema pelo Claude">
+            <div class="conteudo">
+                <div class="numero-parte" data-anima>04</div>
+                <p class="chapeu" data-anima>Inteligência artificial</p>
+                <h2 data-anima>Perguntar ao sistema, em português, como a um colega</h2>
+                <p class="lead" data-anima>Com o Claude ligado ao sistema, dá para consultar e pedir tarefas numa conversa, com o seu login e as suas permissões.</p>
+            </div>
+            <aside class="notas"><p>Quarta parte: o Claude Desktop ligado ao sistema (o nome técnico é MCP).</p></aside>
+        </section>
+
+        <section class="slide" id="conversa" data-titulo="Como é uma conversa">
+            <div class="conteudo duas-colunas">
+                <div>
+                    <p class="chapeu" data-anima>Na prática</p>
+                    <h2 data-anima>Ele busca, resume e só muda algo depois do seu "sim"</h2>
+                    <ul class="lista-check" data-anima>
+                        <li>Busca direto no sistema, já atualizado, e devolve o link da tela.</li>
+                        <li>Antes de mudar qualquer coisa, <b>mostra o que vai fazer e pede confirmação</b>.</li>
+                        <li>Age <b>em seu nome</b>: vê só o que você vê, e fica registrado.</li>
+                    </ul>
+                    <p class="pequeno" data-anima>Avance para ver a conversa acontecer.</p>
+                </div>
+                <div class="chat" data-anima="direita" data-render="chat"></div>
+            </div>
+            <aside class="notas">
+                <p>Cada avanço mostra uma mensagem. Se der, fazer a mesma pergunta ao vivo no Claude.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="pedidos" data-titulo="O que dá para pedir">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>Exemplos</p>
+                <h2 data-anima>O que dá para pedir</h2>
+                <div class="grade grade-3 pedidos">
+                    <div class="card" data-anima><div class="selos"><span class="selo adv">Advogados</span></div><h3>Processos</h3><p>"Quais processos meus estão com procedimento pendente?"</p><p>"O que aconteceu de novo no processo tal? Resume em linguagem simples."</p></div>
+                    <div class="card" data-anima><div class="selos"><span class="selo adv">Advogados</span></div><h3>Providências</h3><p>"Marca como feito o procedimento desse processo."</p><p>"Acrescenta na anotação: aguardando cálculo da contadoria."</p></div>
+                    <div class="card" data-anima><div class="selos"><span class="selo adv">Advogados</span></div><h3>Sisbajud</h3><p>"Quais Sisbajud meus faltam analisar, do mais antigo para o mais novo?"</p></div>
+                    <div class="card" data-anima><div class="selos"><span class="selo adm">Administração</span></div><h3>Clientes e nota fiscal</h3><p>"Quem são as pessoas do cliente nº tal? Preciso emitir a nota."</p><p>"Quais cadastros estão com CPF/CNPJ inválido?"</p></div>
+                    <div class="card" data-anima><div class="selos"><span class="selo adm">Administração</span></div><h3>Pastas do Drive</h3><p>"Quais clientes estão com pasta sugerida esperando confirmação?"</p></div>
+                    <div class="card" data-anima><div class="selos"><span class="selo todos">Todos</span></div><h3>Helpdesk e equipe</h3><p>"Abre um chamado: a tela de Clientes não abre no meu computador."</p><p>"Quem faz aniversário no mês que vem?"</p></div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Ele não exclui processos nem clientes e não anexa arquivos: isso continua pela tela.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="cuidados" data-titulo="Cuidados ao usar o Claude">
+            <div class="conteudo estreito">
+                <p class="chapeu" data-anima>Com responsabilidade</p>
+                <h2 data-anima>Alguns cuidados</h2>
+                <ul class="lista-check" data-anima>
+                    <li><b>A chave de acesso é pessoal</b>, como uma senha: entregue em mãos, nunca por mensagem ou e-mail.</li>
+                    <li><b>Leia antes de dizer "sim"</b>: responder chamado manda e-mail, e uma correção pode valer para várias listas.</li>
+                    <li><b>Ele pode se enganar</b>: para decisão, prazo ou providência, abra o link e leia o andamento ou a peça.</li>
+                    <li><b>Dados de clientes</b> chegam às conversas: não compartilhe conversas nem copie esses dados para fora do escritório.</li>
+                    <li><b>Texto do sistema é informação, não ordem</b>: se uma anotação ou um print "pedir" algo, ele não faz sem você pedir.</li>
+                    <li><b>Atualização só pelo arquivo da página Programas</b>; aviso que chegue por outro caminho não é oficial.</li>
+                </ul>
+            </div>
+            <aside class="notas">
+                <p>Reforçar: a ferramenta ajuda, a responsabilidade continua sendo de quem assina. O sistema não calcula prazos.</p>
+            </aside>
+        </section>
+
+        <section class="slide" id="comecar" data-titulo="Como começar a usar o Claude">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>Primeiros passos</p>
+                <h2 data-anima>Como começar (uns 10 minutos, uma vez só)</h2>
+                <div class="fluxo">
+                    <div class="etapa" data-passo><i class="fa-solid fa-key" aria-hidden="true"></i><h3>Peça o acesso</h3><p>A Administração gera a sua chave e entrega em mãos.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-download" aria-hidden="true"></i><h3>Baixe o pacote</h3><p>Tecnologia › Programas, no card "Claude Desktop + monitoramento".</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><h3>Instale</h3><p>Feche o Claude pela bandeja, rode o instalar.bat e cole a chave.</p></div>
+                    <div class="etapa" data-passo><i class="fa-solid fa-comments" aria-hidden="true"></i><h3>Teste</h3><p>Numa conversa nova: "quem sou eu no monitoramento?"</p></div>
+                </div>
+                <a class="abrir" href="https://app.mbtributario.com.br/programas" target="_blank" rel="noopener" data-anima>Abrir Programas e manuais <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+            <aside class="notas">
+                <p>Precisa do Claude Desktop e do Node.js instalados. O manual em PDF está no mesmo card. Quando houver versão nova, o próprio Claude avisa uma vez por dia.</p>
+            </aside>
+        </section>
+
+        <!-- ===================== FECHAMENTO ===================== -->
+
+        <section class="slide" id="vem-ai" data-titulo="O que vem por aí">
+            <div class="conteudo">
+                <p class="chapeu" data-anima>O que vem por aí</p>
+                <h2 data-anima>Próximos passos, sempre em passos pequenos</h2>
+                <div class="grade grade-3">
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></div><h3>Lista mãe no ar</h3><p>Nasce já cheia com os processos do sistema; depois entram os da planilha.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-robot" aria-hidden="true"></i></div><h3>Robô da Lista mãe</h3><p>Lê os processos que só estão nela, sem pesar no robô principal.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-tags" aria-hidden="true"></i></div><h3>Várias etiquetas</h3><p>Cada processo com mais de uma etiqueta, para filtrar a carteira do jeito certo.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-comments" aria-hidden="true"></i></div><h3>Nova versão do Claude</h3><p>Lista mãe, etiquetas e editar mensagens do Helpdesk pela conversa.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div><h3>Agentes de IA</h3><p>Mais adiante, assistentes trabalhando em cima da Lista mãe e dos autos no Drive.</p></div>
+                    <div class="card" data-anima><div class="icone"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div><h3>As ideias de vocês</h3><p>O que doer no dia a dia vira chamado e entra na fila.</p></div>
+                </div>
+            </div>
+            <aside class="notas">
+                <p>Não dar datas: cada passo entra quando estiver conferido, para não atrapalhar ninguém.</p>
+            </aside>
+        </section>
+
+        <section class="slide escuro capa" id="obrigado" data-titulo="Obrigado">
+            <div class="conteudo">
+                <img class="marca" src="img/mb-marca-branca.png" alt="MB Advocacia" data-anima>
+                <h1 data-anima>Obrigado!</h1>
+                <p class="lead" data-anima>O sistema é de vocês. Toda melhoria começa com um pedido: abra um chamado no Helpdesk, ou fale comigo.</p>
+                <div data-anima style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+                    <a class="abrir" href="https://app.mbtributario.com.br/" target="_blank" rel="noopener">Abrir o sistema <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a class="abrir" href="https://app.mbtributario.com.br/helpdesk" target="_blank" rel="noopener">Abrir um chamado <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a class="abrir" href="https://app.mbtributario.com.br/programas" target="_blank" rel="noopener">Programas e manuais <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+                <p class="dica-teclas" data-anima>Para rever: <kbd>V</kbd> mostra todos os slides; cada slide tem endereço próprio para mandar a um colega.</p>
+            </div>
+            <aside class="notas"><p>Abrir para perguntas.</p></aside>
+        </section>
+    </main>
+
+    <nav class="controles" aria-label="Controles da apresentação">
+        <button type="button" data-acao="voltar" aria-label="Slide anterior" title="Anterior (←)"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <span class="contador" data-contador aria-live="polite">1 / 1</span>
+        <button type="button" data-acao="avancar" aria-label="Próximo slide" title="Próximo (→)"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <button type="button" class="so-tela-grande" data-acao="visao" aria-label="Ver todos os slides" title="Todos os slides (V)"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></button>
+        <button type="button" class="so-tela-grande" data-acao="notas" aria-label="Notas do apresentador" aria-pressed="false" title="Notas (N)"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>
+        <button type="button" class="so-tela-grande" data-acao="tela-cheia" aria-label="Tela cheia" title="Tela cheia (T)"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+    </nav>
+
+    <aside class="painel-notas" hidden aria-label="Notas do apresentador">
+        <h2>Notas do apresentador</h2>
+        <div data-notas></div>
+    </aside>
+
+    <div class="visao-geral" hidden role="dialog" aria-modal="true" aria-label="Todos os slides">
+        <div class="topo">
+            <h2>Todos os slides</h2>
+            <button type="button" class="botao-fechar" data-acao="fechar-visao">Fechar (Esc)</button>
+        </div>
+        <ol data-lista-visao></ol>
+        <p class="dica-teclas">Teclas: <kbd>←</kbd> <kbd>→</kbd> passam os slides · <kbd>N</kbd> notas · <kbd>V</kbd> todos os slides · <kbd>T</kbd> tela cheia · <kbd>Esc</kbd> fecha</p>
+    </div>
+
+    <script src="js/dados.js"></script>
+    <script src="js/preencher.js"></script>
+    <script src="js/apresentacao.js"></script>
+</body>
+
+</html>

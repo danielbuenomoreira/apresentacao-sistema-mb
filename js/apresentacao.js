@@ -65,7 +65,7 @@
         });
         const s = slides[i];
         passosDe(s).forEach((p) => p.classList.toggle('mostrado', todosOsPassos));
-        if (anterior !== s) {
+        if (anterior !== s || !s.classList.contains('animado')) {
             s.classList.remove('animado');
             void s.offsetWidth; // reinicia as animações de entrada
             s.classList.add('animado');
@@ -85,13 +85,18 @@
             const notas = s.querySelector('.notas');
             textoNotas.innerHTML = notas ? notas.innerHTML : '<p>Sem notas neste slide.</p>';
         }
-        listaVisao?.querySelectorAll('button').forEach((b, j) => b.toggleAttribute('aria-current', j === atual));
+        listaVisao?.querySelectorAll('button').forEach((b, j) => {
+            if (j === atual) b.setAttribute('aria-current', 'true');
+            else b.removeAttribute('aria-current');
+        });
     }
 
     function avancar() {
         const escondido = passosDe(slides[atual]).find((p) => !p.classList.contains('mostrado'));
         if (escondido) {
             escondido.classList.add('mostrado');
+            // O que acabou de aparecer fica à vista (a conversa do Claude cresce para baixo)
+            requestAnimationFrame(() => escondido.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
             return;
         }
         if (atual < slides.length - 1) ir(atual + 1);
@@ -125,7 +130,7 @@
             b.innerHTML = `<span class="vg-num">${j + 1}</span><span class="vg-titulo"></span>`;
             b.querySelector('.vg-titulo').textContent = tituloDe(s);
             b.addEventListener('click', () => {
-                alternarVisao(false);
+                alternarVisao(false, false); // escolheu um slide: o foco não volta ao botão, para o espaço seguir avançando
                 ir(j);
             });
             li.appendChild(b);
@@ -133,13 +138,24 @@
         });
     }
 
-    function alternarVisao(forcar) {
+    // A visão geral é uma janela: enquanto aberta, o resto da página fica inerte; ao fechar, o foco volta para onde estava
+    let focoAntesDaVisao = null;
+    const fundoDaVisao = [document.querySelector('main.deck'), document.querySelector('nav.controles')].filter(Boolean);
+
+    function alternarVisao(forcar, devolverFoco = true) {
         if (!visaoGeral) return;
         const abrir = forcar ?? visaoGeral.hidden;
+        if (abrir === !visaoGeral.hidden) return;
         visaoGeral.hidden = !abrir;
+        fundoDaVisao.forEach((el) => { el.inert = abrir; });
         if (abrir) {
+            focoAntesDaVisao = document.activeElement;
             atualizarInterface();
             listaVisao?.querySelector('[aria-current]')?.focus();
+        } else {
+            if (devolverFoco && focoAntesDaVisao instanceof HTMLElement && document.contains(focoAntesDaVisao)) focoAntesDaVisao.focus();
+            else document.activeElement?.blur?.();
+            focoAntesDaVisao = null;
         }
     }
 

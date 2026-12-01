@@ -69,6 +69,11 @@ a {
     border-radius: 4px;
 }
 
+/* Nos slides claros o dourado tem pouco contraste com o fundo; ali o foco usa o azul-marinho */
+.slide:not(.escuro) :focus-visible {
+    outline-color: var(--navy);
+}
+
 img {
     max-width: 100%;
     height: auto;
@@ -101,6 +106,7 @@ img {
     inset: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scroll-padding-bottom: 80px; /* o que aparece a cada avanço fica acima da barra de controles */
     opacity: 0;
     visibility: hidden;
     transform: translateX(3%);
@@ -121,6 +127,18 @@ img {
 .conteudo {
     width: min(1180px, 100%);
     margin: auto;
+}
+
+.duas-colunas.tela-larga {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.6fr);
+}
+
+.tela-tabela .mono {
+    white-space: nowrap;
+}
+
+.tela-larga h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2.3rem);
 }
 
 .conteudo.estreito {
@@ -387,7 +405,7 @@ p {
 
 .selo.todos {
     background: var(--ok-soft);
-    color: var(--ok);
+    color: #17663F;
     border-color: #BFE2CE;
 }
 
@@ -560,13 +578,13 @@ p {
 
 .chip.ok {
     background: var(--ok-soft);
-    color: var(--ok);
+    color: #17663F;
     border-color: #BFE2CE;
 }
 
 .chip.aviso {
     background: var(--warn-soft);
-    color: var(--warn);
+    color: #8A5700;
     border-color: #EBD3A4;
 }
 
@@ -580,10 +598,6 @@ p {
     background: var(--gold-soft);
     color: var(--gold-ink);
     border-color: #E6D3AE;
-}
-
-.tela .novo {
-    background: #FFFBEA;
 }
 
 .tela-botao {
@@ -700,10 +714,11 @@ p {
     background: #FAF9F5;
     border-radius: 14px;
     box-shadow: var(--shadow-lg);
-    padding: 16px;
+    padding: 14px;
     display: grid;
-    gap: 12px;
-    font-size: 14px;
+    align-content: start;
+    gap: 10px;
+    font-size: 13.5px;
     text-align: left;
     color: #2B2A27;
 }
@@ -755,6 +770,241 @@ p {
 .chat .msg ul {
     margin: 6px 0 0;
     padding-left: 18px;
+}
+
+/* Peças das telas desenhadas */
+.tela .pequeno {
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+}
+
+.chips-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.inicio-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.inicio-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: grid;
+    gap: 2px;
+}
+
+.inicio-card small {
+    color: var(--muted);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.inicio-card b {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--navy);
+    line-height: 1.1;
+}
+
+.inicio-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.inicio-card.alerta {
+    border-color: #EBC3C3;
+    background: var(--alert-soft);
+}
+
+.inicio-card.alerta b {
+    color: var(--alert);
+}
+
+.detalhe-grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.subtitulo {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    margin: 4px 0;
+}
+
+.lista-tela {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+}
+
+.lista-tela li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+.card .lista-tela li {
+    background: var(--surface-2);
+}
+
+.lista-tela .mono {
+    color: var(--muted);
+}
+
+.botoes-tela {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.anotacao-tela {
+    background: var(--warn-soft);
+    border: 1px solid #EBD3A4;
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: #6B4A08;
+}
+
+.ficha-rodape {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.pedidos .card p {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: .5em;
+}
+
+.pedidos .card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Diagrama da Lista mãe */
+.mae-diagrama {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--raio);
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+.mae-ligacoes,
+.mae-filhas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.mae-ligacoes span,
+.mae-filhas span {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    font-size: .9rem;
+}
+
+.mae-ligacoes span i {
+    color: var(--gold-ink);
+    margin-right: 4px;
+}
+
+.mae-filhas span {
+    background: #E6EEF6;
+    border-color: #C9D8E7;
+    color: var(--navy);
+    font-weight: 500;
+}
+
+.mae-filhas span.alerta {
+    background: var(--alert-soft);
+    border-color: #EBC3C3;
+    color: var(--alert);
+}
+
+.mae-caixa {
+    margin: 14px auto;
+    max-width: 360px;
+    text-align: center;
+    background: var(--navy);
+    color: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 16px;
+    display: grid;
+    gap: 4px;
+}
+
+.mae-caixa i {
+    color: var(--gold);
+    font-size: 1.6rem;
+}
+
+.mae-caixa b {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+}
+
+.mae-caixa span {
+    color: var(--bar-muted);
+    font-size: .92rem;
+}
+
+.mae-setas {
+    display: flex;
+    justify-content: space-around;
+    max-width: 420px;
+    margin: 0 auto 10px;
+}
+
+.mae-setas span {
+    width: 2px;
+    height: 22px;
+    background: var(--gold);
+    position: relative;
+}
+
+.mae-setas span::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: -4px;
+    border: 5px solid transparent;
+    border-top-color: var(--gold);
+}
+
+/* Aviso de que dados as telas mostram (exemplo no site público, reais no computador) */
+.so-real {
+    display: none;
+}
+
+html[data-dados="real"] .so-real {
+    display: inline;
+}
+
+html[data-dados="real"] .so-exemplo {
+    display: none;
 }
 
 /* ---------- Fluxo (passo a passo em linha) ---------- */
@@ -973,6 +1223,15 @@ p {
     transform: none;
 }
 
+/* data-passo="entra": não ocupa espaço até aparecer (a conversa com o Claude cresce mensagem a mensagem) */
+.js [data-passo="entra"]:not(.mostrado) {
+    display: none;
+}
+
+.js [data-passo="entra"].mostrado {
+    animation: entra-sobe .45s cubic-bezier(.2, .7, .2, 1) both;
+}
+
 /* ---------- Controles, progresso, notas e visão geral ---------- */
 
 .progresso {
@@ -1172,8 +1431,15 @@ kbd {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .duas-colunas {
+    .duas-colunas,
+    .duas-colunas.tela-larga,
+    .detalhe-grade {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tela-corpo,
+    .tela-abas {
+        overflow-x: auto;
     }
 
     .fluxo {
@@ -1247,6 +1513,10 @@ kbd {
         transform: none;
     }
 
+    .js [data-passo="entra"].mostrado {
+        animation: aparece .2s ease both;
+    }
+
     @keyframes aparece {
         from { opacity: 0; }
         to { opacity: 1; }
@@ -1286,5 +1556,16 @@ kbd {
         opacity: 1;
         transform: none;
         animation: none;
+    }
+
+    /* Os slides escuros saem com o fundo azul (sem isso, o texto claro some no papel) */
+    .slide.escuro {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* A conversa com o Claude sai inteira */
+    .js [data-passo="entra"]:not(.mostrado) {
+        display: block;
     }
 }
