@@ -26,6 +26,7 @@ window.DADOS = {
         chamados: 'dezenas de',
         usuarios: '20',
         inativos: 'poucos',
+        chamadosOutros: 'vários',
         maeTotal: 'cerca de 2.200',
         maePlanilha: 'mais de 1.400',
     },
@@ -139,14 +140,17 @@ window.DADOS = {
     },
 
     helpdesk: {
-        novo: [{ titulo: 'A tela de Clientes está lenta no meu computador', prio: 'Atenção' }],
+        novo: [
+            { titulo: 'A tela de Clientes está lenta no meu computador', prio: 'Atenção', atende: 'Tecnologia' },
+            { titulo: 'Segunda via do boleto de um cliente', prio: 'Normal', atende: 'Financeiro' },
+        ],
         andamento: [
-            { titulo: 'Incluir o e-mail do financeiro no relatório mensal', prio: 'Normal' },
-            { titulo: 'Dados que faltam no cadastro de dois clientes', prio: 'Normal' },
+            { titulo: 'Incluir o e-mail do financeiro no relatório mensal', prio: 'Normal', atende: 'Tecnologia' },
+            { titulo: 'Dados que faltam no cadastro de dois clientes', prio: 'Normal', atende: 'Administrativo' },
         ],
         concluido: [
-            { titulo: 'Editar mensagem e chamado com status e solução', prio: 'Normal', solucao: true },
-            { titulo: 'Etiqueta de Sisbajud nos processos', prio: 'Urgente', solucao: true },
+            { titulo: 'Editar mensagem e chamado com status e solução', prio: 'Normal', solucao: true, atende: 'Tecnologia' },
+            { titulo: 'Etiqueta de Sisbajud nos processos', prio: 'Urgente', solucao: true, atende: 'Tecnologia' },
         ],
     },
 

@@ -213,6 +213,7 @@
                     rodape.appendChild(document.createTextNode(' '));
                     rodape.appendChild(chip('Solução', 'ok'));
                 }
+                if (c.atende) rodape.appendChild(document.createTextNode(' · atende: ' + c.atende));
                 div.appendChild(rodape);
                 alvo.appendChild(div);
             });

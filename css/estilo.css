@@ -654,6 +654,31 @@ p {
     display: block;
 }
 
+/* Novo chamado: quem vai atender pode ser qualquer pessoa do escritório */
+.hd-novo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.hd-campo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.hd-campo b {
+    color: var(--navy);
+}
+
 /* Ficha (Clientes) */
 .ficha {
     display: grid;
