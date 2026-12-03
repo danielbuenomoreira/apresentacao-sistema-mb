@@ -43,6 +43,44 @@
             });
         },
 
+        // As listas do Início, em botões, com os procedimentos pendentes de cada uma
+        'inicio-listas'(alvo, d) {
+            (d.inicio?.listas || []).forEach((l) => {
+                const s = el('span', l.alerta ? 'alerta' : '');
+                if (l.alerta) s.appendChild(icone('fa-solid fa-triangle-exclamation'));
+                s.appendChild(document.createTextNode(l.nome));
+                if (l.qtd != null) s.appendChild(el('span', 'conta', l.qtd));
+                alvo.appendChild(s);
+            });
+        },
+
+        // A programação do Entre Nós, no jeito do cartaz
+        'entre-nos'(alvo, d) {
+            (d.entreNos?.itens || []).forEach((i) => {
+                if (i.pausa) {
+                    const li = el('li', 'pausa');
+                    li.appendChild(icone('fa-regular fa-sun'));
+                    const t = el('span');
+                    t.appendChild(el('b', '', i.quando + ':'));
+                    t.appendChild(document.createTextNode(' ' + i.texto));
+                    li.appendChild(t);
+                    alvo.appendChild(li);
+                    return;
+                }
+                const li = el('li', [i.claro && 'claro', i.situacao === 'passou' && 'passou', i.destaque && 'destaque'].filter(Boolean).join(' '));
+                if (i.situacao === 'hoje') li.setAttribute('aria-current', 'date');
+                const dia = el('div', 'dia');
+                dia.appendChild(el('b', '', i.dia));
+                dia.appendChild(el('small', '', (i.situacao === 'hoje' ? 'HOJE · ' : i.destaque ? 'PRÓXIMO · ' : '') + i.semana));
+                li.appendChild(dia);
+                const texto = el('div');
+                texto.appendChild(el('div', 'rotulo' + (i.cor ? ' ' + i.cor : ''), i.rotulo));
+                texto.appendChild(el('div', 'titulo', i.titulo));
+                li.appendChild(texto);
+                alvo.appendChild(li);
+            });
+        },
+
         processos(alvo, d) {
             (d.processos || []).forEach((p) => {
                 const tr = el('tr');

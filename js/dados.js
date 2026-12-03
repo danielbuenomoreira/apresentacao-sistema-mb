@@ -12,9 +12,9 @@ window.DADOS = {
 
     numeros: {
         processos: 'mais de 800',
-        andamentos: 'quase 18 mil',
-        andamentos30d: 'mais de 4 mil',
-        pecas: 'mais de 60 mil',
+        andamentos: 'mais de 15 mil',
+        andamentos30d: 'mais de 3 mil',
+        pecas: 'mais de 50 mil',
         pecasDrive: 'mais de 20 mil',
         pessoas: 'cerca de 2 mil',
         nos: 'mais de 1.300',
@@ -25,8 +25,15 @@ window.DADOS = {
         achados30d: 'centenas de',
         chamados: 'dezenas de',
         usuarios: '20',
-        maeTotal: 'mais de 2 mil',
-        maePlanilha: 'cerca de 1.400',
+        maeTotal: 'cerca de 2.200',
+        maePlanilha: 'mais de 1.400',
+    },
+
+    mae: {
+        processos: 'mais de 800',
+        andamentos: 'mais de 15 mil',
+        pecas: 'mais de 50 mil',
+        nasceu: 'dezembro de 2026',
     },
 
     // Foto do sistema: o momento em que os dados reais foram tirados (vazio aqui, porque são de exemplo)
@@ -35,13 +42,22 @@ window.DADOS = {
     inicio: {
         saudacao: 'Bom dia',
         pessoa: 'Ana',
+        dataExtenso: 'terça-feira, 1º de dezembro',
         robo: 'hoje, 08:42',
-        lidos: '412 leituras hoje',
         pendentes: 23,
         atencao: 2,
         cpf: 4,
-        chamadosNovos: 1,
-        chamadosAndamento: 2,
+        listas: [
+            { nome: 'Dataclouds', qtd: 14 },
+            { nome: 'Citação', qtd: 2, alerta: true },
+            { nome: 'Quinzenal', qtd: 5 },
+            { nome: 'Relatórios mensais', qtd: 2 },
+            { nome: 'CPF/CNPJ', qtd: null },
+        ],
+        clientes: 'mais de 1.300 nºs',
+        helpdesk: '1 novo · 2 em andamento',
+        programas: '4 programas para baixar',
+        equipe: '20 pessoas',
     },
 
     listas: [
@@ -137,6 +153,22 @@ window.DADOS = {
         { nome: 'Ana', dia: 5, setor: 'Jurídico' },
         { nome: 'Carla', dia: 18, setor: 'Financeiro' },
     ],
+
+    entreNos: {
+        chapeu: 'Nosso primeiro calendário',
+        titulo: 'Dezembro e janeiro',
+        muralTitulo: 'Próximo encontro',
+        muralQuando: 'QUI · 03/12 · 12h',
+        muralTexto: 'Encontro técnico: o sistema do escritório, por dentro',
+        itens: [
+            { dia: '01/12', semana: 'TER', rotulo: 'Começamos!', titulo: 'Montagem do calendário e sugestões', cor: 'laranja', situacao: 'passou' },
+            { dia: '03/12', semana: 'QUI', rotulo: 'Encontro técnico', titulo: 'O sistema do escritório, por dentro', cor: 'verde', situacao: 'hoje', destaque: true },
+            { dia: '08/12', semana: 'TER', rotulo: 'Clube do Assunto · Podcast', titulo: 'Um episódio para conversar', cor: 'laranja' },
+            { dia: '10/12', semana: 'QUI', rotulo: 'Minha História em 10 Fotos', titulo: 'Com dois colegas', cor: 'amarelo' },
+            { pausa: true, quando: 'A partir de 17/12', texto: 'pausa para o recesso' },
+            { dia: '05/01', semana: 'TER', rotulo: 'Voltamos! · Clube do Assunto', titulo: 'Uma série para debater', claro: true },
+        ],
+    },
 
     claude: [
         { quem: 'pessoa', texto: 'Quais processos meus tiveram andamento hoje?' },

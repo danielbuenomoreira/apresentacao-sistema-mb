@@ -504,6 +504,7 @@ p {
     font-weight: 600;
     margin-bottom: 8px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
 }
@@ -786,47 +787,432 @@ p {
     margin-bottom: 8px;
 }
 
-.inicio-cards {
+/* Início (o menu principal): por área, os números que são botões, as listas que rolam, a Lista mãe à parte, os atalhos e o mural */
+.tela .ini-data {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+}
+
+.ini-area {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+}
+
+.ini-chapeu {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.ini-numeros {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.ini-numeros div {
+    display: grid;
+    gap: 1px;
+    align-content: start;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+}
+
+.ini-numeros b {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.1;
+    color: var(--gold-ink);
+    white-space: nowrap;
+}
+
+.ini-numeros span {
+    font-size: 10.5px;
+    line-height: 1.25;
+    color: var(--muted);
+}
+
+.ini-numeros .alerta {
+    background: var(--alert-soft);
+    border-color: #EBC3C3;
+}
+
+.ini-numeros .alerta b {
+    color: var(--alert);
+}
+
+.ini-numeros .alerta span {
+    color: #8E2E2E;
+}
+
+/* As listas em botões grandes que rolam para o lado (o esmaecer à direita mostra que há mais) */
+.ini-listas {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, #000 82%, transparent);
+}
+
+.ini-listas > span {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--navy);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ini-listas > span.alerta {
+    border-color: #EBC3C3;
+    color: var(--alert);
+}
+
+.ini-listas .conta {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 10.5px;
+}
+
+.ini-listas .alerta .conta {
+    background: var(--alert);
+}
+
+.ini-mae {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #fff;
+}
+
+.ini-mae i:first-child {
+    color: var(--gold);
+}
+
+.ini-mae i:last-child {
+    margin-left: auto;
+    color: var(--bar-muted);
+}
+
+.ini-baixo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px;
 }
 
-.inicio-card {
-    background: var(--surface);
+.ini-atalhos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.ini-atalhos div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 6px;
+    align-items: center;
+    padding: 7px 8px;
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 8px 10px;
+    background: var(--surface);
+}
+
+.ini-atalhos i {
+    grid-row: span 2;
+    width: 24px;
+    height: 24px;
     display: grid;
-    gap: 2px;
-}
-
-.inicio-card small {
-    color: var(--muted);
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: .05em;
-}
-
-.inicio-card b {
-    font-family: var(--serif);
-    font-size: 22px;
-    color: var(--navy);
-    line-height: 1.1;
-}
-
-.inicio-card span {
-    color: var(--muted);
+    place-items: center;
+    border-radius: 6px;
+    background: var(--gold-soft);
+    color: var(--gold-ink);
     font-size: 11px;
 }
 
-.inicio-card.alerta {
-    border-color: #EBC3C3;
-    background: var(--alert-soft);
+.ini-atalhos b {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--navy);
 }
 
-.inicio-card.alerta b {
-    color: var(--alert);
+.ini-atalhos span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* Entre 901 e 1080 px (ainda em duas colunas: janela pela metade da tela, notebook com zoom) os quadros ficam estreitos demais */
+@media (min-width: 901px) and (max-width: 1080px) {
+    .ini-numeros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ini-atalhos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* O mural do Entre Nós, nas cores do programa */
+.ini-mural {
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: #173029;
+    color: #F4F1EA;
+}
+
+.ini-mural .marca {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ini-mural .marca i {
+    color: #E07B50;
+}
+
+.ini-mural .marca b {
+    color: #EE9A72;
+    font-weight: 600;
+}
+
+.ini-mural > b {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: #fff;
+}
+
+.ini-mural > span {
+    font-size: 11.5px;
+    color: #fff;
+}
+
+.ini-mural > .quando {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: #EE9A72;
+}
+
+.ini-mural > .ver {
+    justify-self: start;
+    margin-top: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #E07B50;
+    color: #17302B;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+/* Entre Nós: a programação, no jeito do cartaz (as mesmas cores da página do sistema) */
+.en-mini {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(16px, 2.4vw, 26px);
+    border-radius: 18px;
+    background: #173029;
+    color: #F4F1EA;
+    box-shadow: var(--shadow-lg);
+    font-family: "Manrope", var(--sans);
+    text-align: left;
+}
+
+.en-mini::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    top: -150px;
+    right: -110px;
+    border: 1.5px solid rgba(141, 187, 170, .35);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.en-mini-topo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.en-mini-marca {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.en-mini-marca i {
+    color: #E07B50;
+}
+
+.en-mini-marca b {
+    color: #EE9A72;
+    font-weight: 600;
+}
+
+.en-mini-quando {
+    padding: 3px 12px;
+    border: 1.5px solid rgba(141, 187, 170, .6);
+    border-radius: 999px;
+    font-size: .8rem;
+}
+
+.en-mini-chapeu {
+    margin: 14px 0 2px;
+    color: #EE9A72;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.en-mini-titulo {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+}
+
+.en-mini-lista {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.en-mini-lista li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: #22463E;
+}
+
+.en-mini-lista .dia b {
+    display: block;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.en-mini-lista .dia small {
+    display: block;
+    margin-top: 2px;
+    color: #B9CCC4;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+}
+
+.en-mini-lista .rotulo {
+    color: #EE9A72;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.en-mini-lista .rotulo.verde {
+    color: #8DBBAA;
+}
+
+.en-mini-lista .rotulo.amarelo {
+    color: #E9C46A;
+}
+
+.en-mini-lista .titulo {
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* Depois da pausa, os cartões claros; o que já passou, apagado só nas cores; o de hoje ou o próximo, em laranja */
+.en-mini-lista li.claro {
+    background: #F7F6F1;
+}
+
+.en-mini-lista li.claro .dia b,
+.en-mini-lista li.claro .titulo {
+    color: #17302B;
+}
+
+.en-mini-lista li.claro .dia small {
+    color: #4D6660;
+}
+
+.en-mini-lista li.claro .rotulo {
+    color: #B4532A;
+}
+
+.en-mini-lista li.passou {
+    background: #1E3E36;
+}
+
+.en-mini-lista li.passou .dia b,
+.en-mini-lista li.passou .titulo {
+    color: #C9D6D0;
+}
+
+.en-mini-lista li.passou .dia small,
+.en-mini-lista li.passou .rotulo {
+    color: #A8BBB3;
+}
+
+.en-mini-lista li.destaque {
+    background: #E07B50;
+}
+
+.en-mini-lista li.destaque .dia b,
+.en-mini-lista li.destaque .dia small,
+.en-mini-lista li.destaque .rotulo,
+.en-mini-lista li.destaque .titulo {
+    color: #17302B;
+}
+
+.en-mini-lista li.pausa {
+    display: flex;
+    gap: 10px;
+    background: transparent;
+    border: 1.5px dashed rgba(141, 187, 170, .5);
+    font-size: .82rem;
+}
+
+.en-mini-lista li.pausa i {
+    color: #8DBBAA;
 }
 
 .detalhe-grade {
@@ -1475,8 +1861,13 @@ kbd {
     .grade-4,
     .numeros,
     .kanban,
-    .ficha {
+    .ficha,
+    .ini-baixo {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ini-numeros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .slide {
