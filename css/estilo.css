@@ -1794,6 +1794,38 @@ html[data-dados="real"] .so-exemplo {
     font-size: .95rem;
 }
 
+.painel-notas-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.painel-notas .painel-notas-topo h2 {
+    margin: 0;
+}
+
+.botao-janela {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid rgba(194, 155, 87, .6);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gold);
+    font: inherit;
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.botao-janela:hover {
+    background: var(--gold);
+    color: var(--navy-deep);
+}
+
 .painel-notas h2 {
     font-family: var(--sans);
     font-size: .75rem;

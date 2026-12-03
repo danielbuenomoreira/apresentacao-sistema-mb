@@ -9,12 +9,21 @@ Feita em HTML, CSS e JavaScript puros, sem biblioteca nem etapa de build, para f
 - **→**, **espaço** ou **PageDown**: avança (em alguns slides, os itens aparecem um de cada vez).
 - **←** ou **PageUp**: volta.
 - **N**: notas do apresentador.
+- **P**: notas numa janela à parte (`notas.html`), para o monitor de quem apresenta.
 - **V**: todos os slides.
 - **T**: tela cheia.
 - **Esc**: fecha a janela aberta.
 - No celular, deslizar para o lado.
 
 Cada slide tem endereço próprio (`#listas`, `#clientes`...), então dá para mandar o link de um slide.
+
+### Com dois monitores (notas só para quem apresenta)
+
+1. Abra a apresentação e aperte **P** (ou o botão do quadro-negro nos controles). As notas abrem numa janela à parte.
+2. Leve a janela de notas para a tela do seu computador.
+3. Na janela da apresentação, no telão, aperte **T** para a tela cheia.
+
+A janela de notas mostra as notas do slide atual, o próximo slide, o tempo desde o começo e quantos itens ainda vão aparecer. Ela também passa os slides: setas, espaço ou os botões Anterior e Próximo. Se a apresentação recarregar, a janela de notas se liga de novo sozinha. Se o navegador bloquear a janela, permita pop-ups para a página e aperte **P** de novo.
 
 ## Dados reais e dados de exemplo
 
@@ -34,6 +43,7 @@ Os dois arquivos têm o mesmo formato. Para trocar um exemplo, edite o valor cor
 | `index.html` | Os slides (cada `<section class="slide">`) e as notas do apresentador (`<aside class="notas">`). |
 | `css/estilo.css` | Cores, fontes e o desenho das telas, com as mesmas cores do sistema. |
 | `js/apresentacao.js` | A navegação: teclas, toque, progresso, notas, visão geral e tela cheia. |
+| `notas.html`, `js/notas.js`, `css/notas.css` | A janela de notas do apresentador, que conversa com a apresentação. |
 | `js/preencher.js` | Preenche as telas desenhadas com os dados. |
 | `js/dados.js` / `js/dados-reais.js` | Os dados que aparecem nas telas. |
 

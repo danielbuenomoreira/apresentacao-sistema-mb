@@ -37,6 +37,7 @@
             <aside class="notas">
                 <p>Agradecer o tempo de todos. Este é o encontro técnico do Entre Nós. Dizer que a ideia é mostrar o sistema pelo lado de quem usa: o que ele já faz por cada um, como usar no dia a dia e o que está chegando.</p>
                 <p>Teclas: setas passam os slides, <b>N</b> abre estas notas, <b>V</b> mostra todos os slides, <b>T</b> põe em tela cheia.</p>
+                <p>Para ninguém ver as notas: aperte <b>P</b> antes de começar. As notas abrem numa janela à parte; leve essa janela para a tela do seu computador e deixe a apresentação em tela cheia (<b>T</b>) no telão. A janela de notas acompanha os slides e também passa os slides (setas, espaço ou os botões dela).</p>
             </aside>
         </section>
 
@@ -722,11 +723,15 @@
         <button type="button" data-acao="avancar" aria-label="Próximo slide" title="Próximo (→)"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         <button type="button" class="so-tela-grande" data-acao="visao" aria-label="Ver todos os slides" title="Todos os slides (V)"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></button>
         <button type="button" class="so-tela-grande" data-acao="notas" aria-label="Notas do apresentador" aria-pressed="false" title="Notas (N)"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>
+        <button type="button" class="so-tela-grande" data-acao="notas-janela" aria-label="Notas numa janela à parte" title="Notas numa janela à parte, para o seu monitor (P)"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i></button>
         <button type="button" class="so-tela-grande" data-acao="tela-cheia" aria-label="Tela cheia" title="Tela cheia (T)"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
     </nav>
 
     <aside class="painel-notas" hidden aria-label="Notas do apresentador">
-        <h2>Notas do apresentador</h2>
+        <div class="painel-notas-topo">
+            <h2>Notas do apresentador</h2>
+            <button type="button" class="botao-janela" data-acao="notas-janela"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Abrir em outra janela (P)</button>
+        </div>
         <div data-notas></div>
     </aside>
 
@@ -736,7 +741,7 @@
             <button type="button" class="botao-fechar" data-acao="fechar-visao">Fechar (Esc)</button>
         </div>
         <ol data-lista-visao></ol>
-        <p class="dica-teclas">Teclas: <kbd>←</kbd> <kbd>→</kbd> passam os slides · <kbd>N</kbd> notas · <kbd>V</kbd> todos os slides · <kbd>T</kbd> tela cheia · <kbd>Esc</kbd> fecha</p>
+        <p class="dica-teclas">Teclas: <kbd>←</kbd> <kbd>→</kbd> passam os slides · <kbd>N</kbd> notas · <kbd>P</kbd> notas numa janela à parte · <kbd>V</kbd> todos os slides · <kbd>T</kbd> tela cheia · <kbd>Esc</kbd> fecha</p>
     </div>
 
     <script src="js/dados.js"></script>

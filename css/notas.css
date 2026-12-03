@@ -1,0 +1,239 @@
+/*
+ * Janela de notas do apresentador: escura, para não ofuscar na sala, e com o texto grande (A− e A+ mudam o tamanho).
+ * As mesmas cores da apresentação (azul-marinho e dourado).
+ */
+
+:root {
+    --navy: #0B2B45;
+    --navy-deep: #072035;
+    --gold: #C29B57;
+    --ink: #F4F7FA;
+    --muted: #AFC0D0;
+    --linha: rgba(255, 255, 255, .14);
+    --ok: #7FD1A8;
+    --alerta: #F2B8B8;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --tamanho-notas: 24px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background: var(--navy-deep);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 20px;
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+}
+
+.onde {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-width: 0;
+}
+
+.num {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    color: var(--gold);
+}
+
+.topo h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.relogio {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    color: var(--muted);
+}
+
+.relogio i {
+    color: var(--gold);
+}
+
+.corpo {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+}
+
+.texto {
+    overflow-y: auto;
+    padding: 24px clamp(20px, 4vw, 48px) 40px;
+}
+
+[data-notas] {
+    max-width: 62ch;
+    font-size: var(--tamanho-notas);
+    line-height: 1.5;
+}
+
+[data-notas] p {
+    margin: 0 0 .8em;
+}
+
+[data-notas] b,
+[data-notas] strong {
+    color: #fff;
+}
+
+[data-notas] .vazio {
+    color: var(--muted);
+    font-style: italic;
+}
+
+kbd {
+    font-family: var(--mono);
+    font-size: .8em;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 1px 6px;
+}
+
+.lado {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-left: 1px solid var(--linha);
+    background: rgba(255, 255, 255, .03);
+    overflow-y: auto;
+}
+
+.estado {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(242, 184, 184, .4);
+    background: rgba(178, 58, 58, .18);
+    color: var(--alerta);
+    font-size: .92rem;
+}
+
+.estado.ok {
+    border-color: rgba(127, 209, 168, .4);
+    background: rgba(30, 127, 86, .18);
+    color: var(--ok);
+}
+
+.passos {
+    margin: 0;
+    color: var(--gold);
+    font-size: .95rem;
+}
+
+.proximo {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.proximo b {
+    display: block;
+    margin-top: 2px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+button {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid rgba(194, 155, 87, .6);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gold);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--gold);
+    color: var(--navy-deep);
+}
+
+button.pequeno {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: .85rem;
+}
+
+.tamanho {
+    display: flex;
+    gap: 8px;
+}
+
+.dica {
+    margin: 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+@media (max-width: 720px) {
+    .corpo {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .lado {
+        border-left: 0;
+        border-top: 1px solid var(--linha);
+    }
+
+    .relogio button {
+        display: none;
+    }
+}

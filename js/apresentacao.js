@@ -2,7 +2,8 @@
  * Motor da apresentação: um slide por vez, sem biblioteca nenhuma (funciona direto no GitHub Pages).
  *
  * Teclas: → / espaço / PageDown avançam; ← / PageUp voltam; Home e End vão ao começo e ao fim;
- * N abre as notas do apresentador; V abre a visão geral; T liga a tela cheia; Esc fecha o que estiver aberto.
+ * N abre as notas do apresentador; P abre as notas numa janela à parte (para o monitor de quem apresenta: a tela de todos fica só
+ * com os slides, e a janela de notas acompanha e também passa os slides); V abre a visão geral; T liga a tela cheia; Esc fecha.
  * No celular: deslizar para o lado. O endereço guarda o slide (#capa, #clientes...), então dá para mandar o link de um slide.
  *
  * Num slide, os elementos com data-passo aparecem um de cada vez, a cada avanço, antes de ir para o próximo slide.
@@ -89,6 +90,7 @@
             if (j === atual) b.setAttribute('aria-current', 'true');
             else b.removeAttribute('aria-current');
         });
+        enviarParaNotas();
     }
 
     function avancar() {
@@ -97,6 +99,7 @@
             escondido.classList.add('mostrado');
             // O que acabou de aparecer fica à vista (a conversa do Claude cresce para baixo)
             requestAnimationFrame(() => escondido.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+            enviarParaNotas();
             return;
         }
         if (atual < slides.length - 1) ir(atual + 1);
@@ -106,6 +109,7 @@
         const mostrados = passosDe(slides[atual]).filter((p) => p.classList.contains('mostrado'));
         if (mostrados.length) {
             mostrados[mostrados.length - 1].classList.remove('mostrado');
+            enviarParaNotas();
             return;
         }
         if (atual > 0) ir(atual - 1, true);
@@ -119,6 +123,61 @@
         painelNotas.hidden = !abrir;
         document.querySelector('[data-acao="notas"]')?.setAttribute('aria-pressed', String(abrir));
     }
+
+    // ---- Notas numa janela à parte (notas.html) ----
+    // A apresentação manda o slide atual para a janela de notas, e ela manda de volta "avançar", "voltar" e "ir". Se esta página
+    // recarregar, a janela de notas pede o estado de novo ("pronta") e a ligação volta sozinha.
+    const PREFIXO = 'mb-apresentacao:';
+    let janelaNotas = null;
+
+    function enviarParaNotas() {
+        if (!janelaNotas || janelaNotas.closed) return;
+        const s = slides[atual];
+        const passos = passosDe(s);
+        const notas = s.querySelector('.notas');
+        try {
+            janelaNotas.postMessage({
+                tipo: PREFIXO + 'estado',
+                indice: atual,
+                total: slides.length,
+                titulo: tituloDe(s),
+                notas: notas ? notas.innerHTML : '',
+                proximo: atual < slides.length - 1 ? tituloDe(slides[atual + 1]) : '',
+                passos: passos.length,
+                mostrados: passos.filter((p) => p.classList.contains('mostrado')).length,
+            }, '*');
+        } catch (e) {
+            /* a janela de notas foi fechada */
+        }
+    }
+
+    function abrirNotasEmJanela() {
+        alternarNotas(false);
+        const janela = window.open(new URL('notas.html', location.href).href, 'mb-notas', 'popup,width=980,height=720');
+        if (!janela) {
+            window.alert('O navegador bloqueou a janela de notas. Permita pop-ups para esta página e aperte P de novo.');
+            return;
+        }
+        janelaNotas = janela;
+    }
+
+    window.addEventListener('message', (e) => {
+        const d = e.data;
+        if (!d || typeof d !== 'object' || typeof d.tipo !== 'string' || !d.tipo.startsWith(PREFIXO)) return;
+        if (location.protocol !== 'file:' && e.origin !== location.origin) return;
+        if (e.source !== janelaNotas) {
+            // Só a janela de notas que esta página abriu (ou a que já estava aberta antes de a página recarregar) dá comandos
+            if (d.tipo !== PREFIXO + 'pronta' || (janelaNotas && !janelaNotas.closed)) return;
+            janelaNotas = e.source;
+        }
+        if (d.tipo === PREFIXO + 'pronta') enviarParaNotas();
+        else if (d.tipo === PREFIXO + 'avancar') avancar();
+        else if (d.tipo === PREFIXO + 'voltar') voltar();
+        else if (d.tipo === PREFIXO + 'ir' && Number.isInteger(d.indice)) ir(d.indice, d.indice === slides.length - 1);
+    });
+
+    // Os dados reais chegam depois (preencher.js): as notas que citam números vão de novo, já preenchidas
+    document.addEventListener('dados-prontos', enviarParaNotas);
 
     function montarVisaoGeral() {
         if (!listaVisao) return;
@@ -209,6 +268,10 @@
             case 'N':
                 alternarNotas();
                 break;
+            case 'p':
+            case 'P':
+                abrirNotasEmJanela();
+                break;
             case 'v':
             case 'V':
                 alternarVisao();
@@ -230,6 +293,7 @@
             if (acao === 'avancar') avancar();
             else if (acao === 'voltar') voltar();
             else if (acao === 'notas') alternarNotas();
+            else if (acao === 'notas-janela') abrirNotasEmJanela();
             else if (acao === 'visao') alternarVisao();
             else if (acao === 'fechar-visao') alternarVisao(false);
             else if (acao === 'tela-cheia') alternarTelaCheia();

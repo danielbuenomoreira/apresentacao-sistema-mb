@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notas do apresentador · Sistema MB</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="img/mb.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/notas.css">
+</head>
+
+<!--
+    Notas do apresentador numa janela à parte: a apresentação abre esta página (botão de notas em outra janela, ou a tecla P)
+    e manda para cá o slide atual. A tela que todo mundo vê fica só com os slides; esta janela fica no computador de quem apresenta.
+-->
+
+<body>
+    <header class="topo">
+        <div class="onde">
+            <span class="num" data-num>– / –</span>
+            <h1 data-titulo>Esperando a apresentação…</h1>
+        </div>
+        <div class="relogio" title="Tempo desde o começo">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span data-tempo>00:00</span>
+            <button type="button" class="pequeno" data-acao="zerar" title="Zerar o tempo">Zerar</button>
+        </div>
+    </header>
+
+    <main class="corpo">
+        <section class="texto" aria-label="Notas deste slide">
+            <div data-notas aria-live="polite">
+                <p>Esta janela mostra as notas do slide que está na tela principal.</p>
+            </div>
+        </section>
+
+        <aside class="lado" aria-label="Controles">
+            <p class="estado" data-estado role="status">Procurando a apresentação…</p>
+            <p class="passos" data-passos hidden></p>
+            <p class="proximo">Próximo slide<br><b data-proximo>—</b></p>
+            <div class="botoes">
+                <button type="button" data-acao="voltar"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Anterior</button>
+                <button type="button" data-acao="avancar">Próximo <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <div class="tamanho" role="group" aria-label="Tamanho do texto">
+                <button type="button" class="pequeno" data-acao="menor" aria-label="Diminuir o texto">A−</button>
+                <button type="button" class="pequeno" data-acao="maior" aria-label="Aumentar o texto">A+</button>
+            </div>
+            <p class="dica">Aqui também valem as teclas: <kbd>→</kbd> ou espaço avançam, <kbd>←</kbd> volta. Elas passam os slides da tela principal.</p>
+        </aside>
+    </main>
+
+    <script src="js/notas.js"></script>
+</body>
+
+</html>
