@@ -1472,6 +1472,73 @@ html[data-dados="real"] .so-exemplo {
     color: var(--gold);
 }
 
+/* ---------- Aviso de mudança (processo inativo) ---------- */
+
+.chapeu.alerta {
+    color: var(--alert);
+}
+
+.chapeu.alerta::before {
+    background: var(--alert);
+}
+
+.aviso-grade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.aviso-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--alert);
+    border-radius: var(--raio);
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+}
+
+.aviso-item i {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--alert);
+    font-size: 1.3rem;
+}
+
+.aviso-item h3 {
+    font-size: 1.05rem;
+}
+
+.aviso-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+.aviso-chamada {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #EBC3C3;
+    border-radius: 12px;
+    background: var(--alert-soft);
+    color: #7A2424;
+}
+
+.aviso-chamada i {
+    margin-top: 3px;
+    color: var(--alert);
+    font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+    .aviso-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* ---------- Antes e agora ---------- */
 
 .antes-agora {

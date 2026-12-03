@@ -25,6 +25,7 @@ window.DADOS = {
         achados30d: 'centenas de',
         chamados: 'dezenas de',
         usuarios: '20',
+        inativos: 'poucos',
         maeTotal: 'cerca de 2.200',
         maePlanilha: 'mais de 1.400',
     },
